@@ -270,6 +270,7 @@
     "build:fixtures": "node scripts/build-conformance-fixtures.mjs",
     "build:ghidra-windows-fixture": "node scripts/create-ghidra-windows-fixture.mjs",
     "verify:fixtures": "npm run build:fixtures && node scripts/verify-conformance-fixtures.mjs",
+    "verify:crea-unified-qa": "node --test scripts/verify/android/release-identity.test.mjs scripts/verify/marketing/evidence-qa.test.mjs scripts/verify/toolkit-review/review.test.mjs scripts/verify/runtime-coverage/matrix.test.mjs",
     "verify:readiness": "npm run build:cached && npm run verify:fixtures && node scripts/verify-reconstruction-readiness.mjs",
     "verify:package": "npm run build:cached && node scripts/verify-package.mjs",
     "verify:package:windows": "npm run build:cached && node scripts/verify-windows-package.mjs",
