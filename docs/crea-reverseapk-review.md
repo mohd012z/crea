@@ -20,3 +20,11 @@ node --test scripts/verify/android/release-identity.test.mjs
 ```
 
 The helper is an opt-in staging QA library, not a registered CLI/MCP operation or an automatically enforced release gate. The test uses synthetic identities only. Full repository CI, supported Node runtime and Android device verification remain pending. No automatic installation, target execution, network access, or deployment is added.
+
+## Phase 2 — release inventory consistency
+
+Source review of the upstream default branch: `install` blob `7a677896e1f9e67e7d49259f916eace09d223b9a`, `reverse-apk` blob `d93290fe4956a1779365dda7ef4a0d797ddbcb94`. The connector returned a 404 for the pinned contents ref, so the default-branch blobs are recorded separately rather than claiming an exact pinned checkout. APKTool and JADX already have CREA providers; dex2jar is an alternative, not an adopted dependency. No upstream installer or target analysis script is imported.
+
+The existing QA helper additionally exports `compareReleaseInventory(expected, observed)`. Both inputs are arrays of records with an exact caller-defined `id`, `sha256` and `bytes`. The expected list must be nonempty; each list admits at most 4096 records, with unique nonblank identifiers of at most 256 characters. Invalid records throw rather than silently match. Missing, unexpected and mismatched records are distinct outcomes; array order does not affect the match decision. This compares metadata only, does not read files, and is not an authenticity verdict. The caller must establish trusted provenance and supply the actual release records.
+
+The single-record comparator now rejects arrays and requires exactly 64 hexadecimal characters. Six synthetic unit tests passed locally on Node v22.16.0. Full CI, official runtime matrix and device validation remain pending. This remains a standalone QA helper, not a registered CLI/MCP tool or automated release gate.
